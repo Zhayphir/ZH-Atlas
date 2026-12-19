@@ -42,6 +42,8 @@ Sous PowerShell x64 avec le SDK .NET 10 et un accès initial à NuGet, lance `./
 
 - [Progression et mesures](docs/STATUS.md) · [Architecture](docs/ARCHITECTURE.md) · [Guide développeur](docs/DEVELOPMENT.md)
 - [Étude publique](docs/REFERENCE_ANALYSIS.md) · [Matrice fonctionnelle](docs/FEATURE_MATRIX.md) · [Feuille de route](docs/ROADMAP.md)
-- [Catalogue et droits](docs/ASSET_LICENSES.md) · [Proposition de licence du code](LICENSE.md) · [Dépendances](THIRD_PARTY_NOTICES.md)
+- [Catalogue et droits](docs/ASSET_LICENSES.md) · [Licence du code](LICENSE.md) · [Dépendances](THIRD_PARTY_NOTICES.md)
 
 ZH Atlas est indépendant d’Inkarnate. Le nom de la carte de démonstration reprend la graphie Descordia du cahier des charges. Sa géographie, ses toponymes et ses événements sont des exemples modifiables, sans valeur canonique pour le RP.
+
+Créé par **Zhayphir — ZH Entertainment**. Le code original est sous [PolyForm Noncommercial 1.0.0](LICENSE.md). Toute redistribution doit transmettre la mention obligatoire et la licence ou son URL. Les composants tiers et les illustrations conservent leurs conditions propres.

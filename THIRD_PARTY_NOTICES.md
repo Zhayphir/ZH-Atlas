@@ -1,6 +1,6 @@
 # Third-party notices for ZH Atlas
 
-Review date 2026-12-18. The first-party code proposal is in [LICENSE.md](LICENSE.md). [COPYING](COPYING) contains the GNU GPLv3 text. The release scripts copy the notice files from the restored NuGet packages into the portable and installed application under `licenses/`. Actual runtime and package versions are listed in `ZHAtlas.deps.json`. Build and test tools are separate from the program.
+Review date 2026-12-18. The first-party code license is in [LICENSE.md](LICENSE.md). [COPYING](COPYING) contains the PolyForm Noncommercial 1.0.0 text. The release scripts copy the notice files from the restored NuGet packages into the portable and installed application under `licenses/`. Actual runtime and package versions are listed in `ZHAtlas.deps.json`. Build and test tools are separate from the program.
 
 ## Application components
 
@@ -26,7 +26,6 @@ The Windows runtime remains separate, unmodified and distributed only with the a
 
 - [NSIS 3.13](https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/) builds the per-user installer. The installer uses the zlib compressor. [NSIS licensing](https://nsis.sourceforge.io/License) and the supplied `licenses/NSIS.txt` cover the NSIS stub and included tools. The compiler itself stays in the ignored build cache.
 - [xUnit 2.9.3](https://www.nuget.org/packages/xunit/2.9.3) and [the Visual Studio test adapter 3.1.5](https://www.nuget.org/packages/xunit.runner.visualstudio/3.1.5) use Apache-2.0. [Microsoft.NET.Test.Sdk 18.13.0](https://www.nuget.org/packages/Microsoft.NET.Test.Sdk/18.13.0) uses MIT. These tools run in development and CI.
-- For background on permissive license compatibility, see the Free Software Foundation’s [GPLv3 guide](https://www.gnu.org/licenses/quick-guide-gplv3.html). This inventory records a technical review and open distribution checks.
 
 ## Artwork
 

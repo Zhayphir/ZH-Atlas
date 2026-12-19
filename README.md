@@ -51,4 +51,4 @@ Read [development notes](docs/DEVELOPMENT.md), [architecture](docs/ARCHITECTURE.
 
 ## Licensing and status
 
-The [source licensing proposal](LICENSE.md) uses GPLv3 with additional permission for Windows runtime distribution, pending confirmation before public release. Artwork and third-party components have [separate terms](THIRD_PARTY_NOTICES.md). No repository or release has been published by this build process. ZH Atlas is an independent project, unaffiliated with Inkarnate.
+Created by **Zhayphir — ZH Entertainment**. Original code is available under [PolyForm Noncommercial 1.0.0](LICENSE.md). Redistributors must preserve the required credit and pass on the terms or their URL. [Third-party components](THIRD_PARTY_NOTICES.md) and [artwork](docs/ASSET_LICENSES.md) have separate terms.

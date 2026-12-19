@@ -19,4 +19,4 @@ Ces deux essais locaux mesurent les gestionnaires et la composition WPF. La fré
 
 Windows 11 x64 preview with two editable maps and 1,000 resources in 67 packs. The optional packs repeat thirteen catalog illustrations. The local Release build passed 846 tests and seven checks of the extracted portable application. The table reports object count, p95 move and release handler times, median release-to-WPF-composition latency and peak memory. These measurements do not establish display frame rates.
 
-The isolated installer test preserved a sample project after uninstall. File associations and shortcuts still need a clean Windows profile. Review the [license proposal](../LICENSE.md) and [asset records](ASSET_LICENSES.md) before public distribution. See [build and test instructions](DEVELOPMENT.md).\n
+The isolated installer test preserved a sample project after uninstall. File associations and shortcuts still need a clean Windows profile. Review the [license](../LICENSE.md) and [asset records](ASSET_LICENSES.md) before public distribution. See [build and test instructions](DEVELOPMENT.md).\n

@@ -27,7 +27,7 @@ Validate the installer on a clean Windows 11 x64 test account, including default
 - Keep graphics and persistence independent from WPF. Update migrations and the compatibility tests when changing the project format.
 - Record evidence in [docs/STATUS.md](docs/STATUS.md) and update [the feature matrix](docs/FEATURE_MATRIX.md) after a tested change.
 - Never commit personal maps, private packs, tokens or extracted third-party proprietary artwork. Each distributable illustration needs the [asset metadata](docs/ASSET_LICENSES.md) and a redistribution grant.
-- Review [the source licensing proposal](LICENSE.md) and [third-party terms](THIRD_PARTY_NOTICES.md). Before a public release obtain approval from ZH Entertainment and make the exact corresponding source available.
+- Review [the source license](LICENSE.md) and [third-party terms](THIRD_PARTY_NOTICES.md). Before a public release obtain approval from ZH Entertainment and check that the required notice and license accompany the distribution.
 - Report security matters privately following [SECURITY.md](SECURITY.md).
 
 ## Before committing
