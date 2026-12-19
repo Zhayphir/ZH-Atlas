@@ -1,5 +1,11 @@
 # Feuille de route
 
+## Préversion 0.5.12-preview.1
+
+**Paramètres → Apparence** propose Cabinet doré (sombre, par défaut) et Papier (clair). Sélectionne une vignette et clique sur **Valider**. Ce choix est enregistré sur le PC. Les couleurs de la carte et des exports restent indépendantes du thème.
+
+Prochain contrôle sur deux moniteurs de densités différentes.
+
 ## Préversion 0.5.11-preview.2
 
 Le portable et le programme installé incluent le guide DEMARRER.txt. Tester le premier lancement sur une autre machine Windows 11 x64 reste à faire.

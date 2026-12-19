@@ -25,18 +25,20 @@ sealed partial class Studio
 
     void InspectorTitle(StackPanel panel)
     {
-        var key = Box(Txt(KeyFor(currentTool), 12, Accent, true), "#37303F", 2, 4);
+        var key = Box(Txt(KeyFor(currentTool), 12, Accent, true), ControlFill, 2, 4);
         key.VerticalAlignment = VerticalAlignment.Center;
         key.MinWidth = 28;
         ((FrameworkElement)key.Child).HorizontalAlignment = HorizontalAlignment.Center;
-        panel.Add(Docked(key.DockAt(Dock.Right), Txt(ToolTitle(currentTool), 20, Ink, true)));
+        var title = Txt(ToolTitle(currentTool), 20, Accent);
+        title.FontFamily = DisplayFace;
+        panel.Add(Docked(key.DockAt(Dock.Right), title));
         if (!player)
         {
             inspectorLayer = (vm.Layer.Id, vm.Layer.Name, vm.Layer.Locked, vm.Layer.Visible);
             var text = vm.Layer.Name;
             if (vm.Layer.Locked) text += L(" · verrouillé", " · locked");
             if (!vm.Layer.Visible) text += L(" · masqué", " · hidden");
-            var current = SingleLine(text, 12, vm.Writable ? Accent : "#F5BF8A");
+            var current = SingleLine(text, 12, vm.Writable ? Accent : Caution);
             var button = MenuTrigger("ActiveLayer", text, () => LayerChoices());
             button.Height = 29; button.Padding = new(4, 0, 6, 0);
             button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
@@ -86,7 +88,7 @@ sealed partial class Studio
         if (item.Locked) info += L("    ·   verrouillé", "    ·   locked");
         var box = Box(Col(SingleLine(title, 14, Ink, true), SingleLine(info, 11, Muted)), Bar, 5, 6);
         box.BorderThickness = new(3, 0, 0, 0);
-        box.BorderBrush = Brush(item.Kind switch { Kind.Land => "#9ABF92", Kind.Water => "#5AB4D8", _ => Purple });
+        box.BorderBrush = Brush(item.Kind switch { Kind.Land => "#9ABF92", Kind.Water => "#5AB4D8", _ => ActionFill });
         panel.Add(box);
     }
 

@@ -62,7 +62,8 @@ internal sealed class ColorSpectrum : Grid
             Colors.Cyan, Colors.Blue, Colors.Magenta, Colors.Red);
         static readonly LinearGradientBrush Tint = Gradient(false, Colors.White, Color.FromArgb(0, 255, 255, 255));
         static readonly LinearGradientBrush Shade = Gradient(true, Color.FromArgb(0, 0, 0, 0), Colors.Black);
-        static readonly Pen Dark = new(Brushes.Black, 4), Light = new(Brushes.White, 2), FocusRing = new(Brush(Accent), 2);
+        static readonly Pen Dark = new(Brushes.Black, 4), Light = new(Brushes.White, 2);
+        readonly Pen FocusRing = new(Brush(Accent), 2);
 
         static LinearGradientBrush Gradient(bool vertical, params Color[] colors)
         {

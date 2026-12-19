@@ -27,7 +27,7 @@ sealed partial class Studio
                 if (dot != null) dot.Background = chip.Background;
                 spectrum.SetColor(color.Text);
             }
-            color.BorderBrush = Brush(valid ? Edge : "#FF986D");
+            color.BorderBrush = Brush(valid ? Edge : Caution);
             changed(valid ? color.Text : null);
         };
         var presets = new UniformGrid { Rows = 1 };
@@ -53,7 +53,7 @@ sealed partial class Studio
             var color = Field(last, 7);
             var palette = new PersonalSwatches(PaletteFile, c => color.Text = c);
             palette.SetActive(last, true);
-            var warning = Txt(L("Couleur attendue au format #RRGGBB.", "Enter a color in #RRGGBB format."), 12, "#FFBC94");
+            var warning = Txt(L("Couleur attendue au format #RRGGBB.", "Enter a color in #RRGGBB format."), 12, Caution);
             warning.Visibility = Visibility.Collapsed;
             Button? ok = null;
             var editor = ColorEditor(color, "Picker", L("Couleur", "Color"), value =>
@@ -70,7 +70,7 @@ sealed partial class Studio
         field.TextChanged += (_, _) =>
         {
             bool valid = ValidColor(field.Text);
-            field.BorderBrush = Brush(valid ? Edge : "#FF986D");
+            field.BorderBrush = Brush(valid ? Edge : Caution);
             if (valid) chip.Background = Brush(last = field.Text);
         };
         return Docked(pick.DockAt(Dock.Right), field);

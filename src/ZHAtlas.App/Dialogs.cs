@@ -5,11 +5,15 @@ sealed partial class Studio
 {
     void SettingsDialog()
     {
+        var paper = PaletteChoice(true, settings.Paper);
+        var appearanceChoice = new System.Windows.Controls.Primitives.UniformGrid { Rows = 1, Columns = 2 };
+        appearanceChoice.Add(PaletteChoice(false, !settings.Paper), paper);
         var language = Choice(["Français", "English"], En ? 1 : 0);
         var auto = Range(settings.Minutes, 0, 30); var memory = Range(settings.History, 16, 512, 16);
         var details = Check(L("Affiner les détails au zoom", "Sharpen details when zooming"), settings.DetailedZoom);
         var software = Check(L("Composition logicielle au redémarrage", "Software compositing after restart"), settings.Software);
-        var body = Col(Head(L("Langue", "Language")), language,
+        var body = Col(Head(L("Apparence", "Appearance")), appearanceChoice,
+            Head(L("Langue", "Language")), language,
             ScaleField(L("Récupération en minutes (0 désactive)", "Recovery in minutes (0 disables)"), auto),
             ScaleField(L("Budget historique en Mio", "Undo budget in MiB"), memory), details, software, Head(L("Touches des outils", "Tool shortcuts")));
         var boxes = new Dictionary<Tool, TextBox>();
@@ -23,13 +27,23 @@ sealed partial class Studio
             var keys = boxes.ToDictionary(p => p.Key.ToString(), p => p.Value.Text.ToUpperInvariant());
             if (keys.Values.Any(k => k.Length != 1 || k[0] < 'A' || k[0] > 'Z' || "WSHJ".Contains(k)) || keys.Values.Distinct().Count() != keys.Count)
                 throw new InvalidDataException(L("Lettres uniques de A à Z, sauf W, S, H et J.", "Unique A to Z letters except W, S, H and J."));
+            settings.Paper = paper.IsChecked == true;
             settings.Keys = keys; settings.English = En = language.SelectedIndex == 1;
             settings.Minutes = (int)auto.Value; settings.History = vm.BudgetMiB = (int)memory.Value;
             settings.DetailedZoom = details.IsChecked == true;
             settings.Software = software.IsChecked == true; Preferences();
         })) return;
+        ApplyWindowPalette();
         names.Clear(); pluginCatalog?.Reload(En); UpdateTimer();
-        if (home) Dashboard(); else Editor();
+        if (home) Dashboard();
+        else
+        {
+            var camera = (zoom, offsetX, offsetY);
+            Editor();
+            UpdateLayout();
+            (zoom, offsetX, offsetY) = camera;
+            Position();
+        }
     }
     void Help()
     {

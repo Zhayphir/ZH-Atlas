@@ -84,7 +84,8 @@ sealed partial class Studio
             previousLayer = current.Id;
             if (changed) showLayerOptions = false;
             if (folderView != null && current.Folder != folderView) folderView = null;
-            var heading = LayerLabel(L("CALQUES", "LAYERS"), 12, Ink, true);
+            var heading = LayerLabel(L("Calques", "Layers"), 16, Accent, false);
+            heading.FontFamily = DisplayFace;
             var countBadge = LayerLabel(Map.Layers.Count.ToString(), 11, Accent, true);
             countBadge.Margin = new(7, 0, 2, 0);
             var actions = Row(

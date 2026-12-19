@@ -41,7 +41,7 @@ sealed class PersonalSwatches : StackPanel
 
     void Report(Exception e)
     {
-        message.Foreground = Brush("#FFBC94");
+        message.Foreground = Brush(Caution);
         message.Text = L("Palette locale indisponible. ", "Local palette unavailable. ") + e.Message;
         message.Visibility = Visibility.Visible;
     }

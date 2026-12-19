@@ -1,10 +1,12 @@
 # ZH Atlas
 
+**Settings → Appearance** offers Gilded cabinet (dark, default) and Paper (light). Pick a preview and click **Apply**. The choice is saved on this PC. Map and export colors are independent of the interface.
+
 **An offline fantasy map editor by ZH Entertainment for Windows 11 x64.** [Français](README.fr.md)
 
 **You may sell your maps**, including commissions, exports and editable .zhatlas projects, under the [commercial map permission](LICENSE.md#additional-permission-for-commercial-maps). ZH Atlas requires no map credit or royalties. Check rights for imported content, especially files embedded in projects. Selling the editor or its source code requires separate permission.
 
-This is a working pre-release, 0.5.11-preview.2. It includes editable maps, terrain masks, paint, stamps, paths, labels, layers, measurement, procedural world generation and local exports. No account, telemetry, advertising, subscription, server or mandatory watermark. See the [feature matrix](docs/FEATURE_MATRIX.md) for scope and gaps.
+This is a working pre-release, 0.5.12-preview.1. It includes editable maps, terrain masks, paint, stamps, paths, labels, layers, measurement, procedural world generation and local exports. No account, telemetry, advertising, subscription, server or mandatory watermark. See the [feature matrix](docs/FEATURE_MATRIX.md) for scope and gaps.
 
 ![ZH Atlas showing the editable Descordia example](docs/editor.png)
 

@@ -12,6 +12,7 @@ Référence examinée le 17 décembre 2026. Lire [l’étude](REFERENCE_ANALYSIS
 
 | Fonction | Description | Source | Comportement attendu | Équivalent prévu dans ZH Atlas | Priorité | Développement | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| Thèmes visuels | Jour et nuit | ZH §5 | Changer de thème sans modifier la carte | Cabinet doré et Papier, vignettes et choix local | P1 | Implémenté | WPF --workspace, retour et annulation, caméra, rendu, historique et préférences |
 | Identité Boussole | Logo et icônes Windows | ZH §5 et §25 | Adapter le logo à l’espace disponible et aux tailles du shell | Logo horizontal et emblème carré | P1 | Implémenté, barre adaptative et 12 tailles de 16 à 256 px | WPF --workspace, --appearance, verify-icon.ps1 sur application, installation et désinstallation |
 | Projet vierge | Démarrer sans contenu imposé | [D · create your first map](https://help.inkarnate.com/articles/5374358-create-your-first-map) | Ouvrir une scène éditable | Nouvelle carte locale | P0 | Implémenté, scène vide et fond marin | WPF, validation de la fenêtre Nouveau et affichage du canevas |
 | Taille libre | Dimensions et rapport d’image | [O · pricing](https://inkarnate.com/pricing) | Respecter les proportions choisies | Largeur et hauteur en pixels | P0 | Implémenté, pixels et cinq rapports | Génération, formats extrêmes |

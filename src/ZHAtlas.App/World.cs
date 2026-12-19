@@ -134,7 +134,7 @@ sealed partial class Studio
             string place = $"X {entry.Position.X:0.##}   ·   Y {entry.Position.Y:0.##}";
             details.Add(Head(LoreType(entry.Type) + "   /   " + L("An ", "Year ") + entry.Year),
                 Txt(entry.Name, 24, Ink, true), Txt(place, 12, Muted));
-            if (entry.Secret) details.Add(Txt(L("Maître du jeu", "GM only"), 12, "#FFB39C", true));
+            if (entry.Secret) details.Add(Txt(L("Maître du jeu", "GM only"), 12, Caution, true));
             details.Add(Head(L("Notes et histoire", "Notes and history")),
                 Txt(string.IsNullOrWhiteSpace(entry.Notes) ? "—" : entry.Notes, 14));
             var links = WorldAtlas.Relations(Map, player).Where(r => r.From == index || r.To == index).ToList();
@@ -199,7 +199,7 @@ sealed partial class Studio
                     Tag = i,
                     HorizontalContentAlignment = HorizontalAlignment.Stretch,
                     Padding = new(6, 3, 6, 3),
-                    Content = Col(header, Txt(meta, 12, entry.Secret ? "#FFB39C" : Accent))
+                    Content = Col(header, Txt(meta, 12, entry.Secret ? Caution : Accent))
                 });
             }
             if (list.Items.Count > 0)

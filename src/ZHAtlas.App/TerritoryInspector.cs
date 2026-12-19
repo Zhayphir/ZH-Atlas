@@ -118,7 +118,7 @@ sealed partial class Studio
         var edit = new TerritoryStyleDraft(vm, surfaces.Concat(borders));
         var apply = Btn(L("Appliquer", "Apply"), () => FinishAppearance(true), true);
         apply.Name = "ApplyStyle";
-        var warning = Txt(L("Couleur attendue au format #RRGGBB.", "Enter a color in #RRGGBB format."), 12, "#FFBC94");
+        var warning = Txt(L("Couleur attendue au format #RRGGBB.", "Enter a color in #RRGGBB format."), 12, Caution);
         warning.Visibility = Visibility.Collapsed;
         var tabs = new UniformGrid { Rows = 1, Margin = new(0, 0, 0, 7) };
         var panes = new Grid();
@@ -136,8 +136,8 @@ sealed partial class Studio
             {
                 bool active = key == kind;
                 page.Body.Visibility = Shown(active);
-                page.Tab.Background = Brush(active ? Purple : Bar);
-                page.Tab.BorderBrush = Brush(active ? "#A087C4" : Edge);
+                page.Tab.Background = Brush(active ? ActionFill : Bar);
+                page.Tab.BorderBrush = Brush(active ? Trim : Edge);
                 page.Tab.Foreground = Brush(active ? "#FFFFFF" : Muted);
                 if (active) page.Activate();
             }
@@ -241,7 +241,7 @@ sealed partial class Studio
                     warning.Visibility = Shown(value == null);
                     if (color == activeHex) palette.SetActive(value, editable);
                 }, dot));
-                if (!editable) content.Add(Txt(L("Élément ou calque verrouillé.", "Locked object or layer."), 12, "#FFBC94"));
+                if (!editable) content.Add(Txt(L("Élément ou calque verrouillé.", "Locked object or layer."), 12, Caution));
                 if (!area && !path && vm.RelatedTerritories(original).Count > 1)
                     content.Add(Txt(L("Le trait est commun aux territoires voisins.", "This line is shared by adjacent territories."), 12, Accent));
                 if (area && (original.BorderIds?.Length ?? 0) > vm.RelatedBorders(original).Count)

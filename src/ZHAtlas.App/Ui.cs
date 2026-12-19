@@ -16,15 +16,13 @@ global using System.Text.Json;
 
 namespace ZHAtlas.App;
 
-internal static class Ui
+internal static partial class Ui
 {
-    public const string Base = "#101014", Bar = "#19191F", PanelBg = "#212129", Edge = "#343440", Purple = "#7650A5", Accent = "#C6B5DD", Ink = "#E5E0E7", Muted = "#ADAAB9";
     public static string Root => AppContext.BaseDirectory;
     public static string Library => Path.Combine(Root, "assets", "stamps");
     public static string Data => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ZH Entertainment", "ZH Atlas");
     public static bool En;
     public static string L(string fr, string en) => En ? en : fr;
-    public static SolidColorBrush Brush(string hex) => new((Color)ColorConverter.ConvertFromString(hex));
     public static TextBlock Txt(string s, double size = 13, string color = Ink, bool bold = false) => new()
     {
         Text = s,
@@ -45,7 +43,7 @@ internal static class Ui
         Button b = new() { Content = caption, ToolTip = tip };
         if (!string.IsNullOrEmpty(tip) && caption is not string { Length: > 0 })
             System.Windows.Automation.AutomationProperties.SetName(b, tip);
-        if (primary) { b.Foreground = Brushes.White; b.Background = Brush(Purple); b.BorderBrush = Brush("#9574BD"); b.FontWeight = FontWeights.SemiBold; }
+        if (primary) { b.Foreground = Brushes.White; b.Background = Brush(ActionFill); b.BorderBrush = Brush(Trim); b.FontWeight = FontWeights.SemiBold; }
         b.Click += (_, _) => Safe(click); return b;
     }
     public static void Error(Exception e) => MessageBox.Show(e.Message, "ZH Atlas", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -101,6 +99,18 @@ internal static class Ui
     {
         var image = Pic(horizontal ? Wordmark.Value : Emblem.Value, horizontal ? height * 3 : height, height);
         RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
+        // A dark cartouche keeps the original light wordmark legible on paper.
+        if (horizontal && PaperMode)
+        {
+            var art = new DrawingGroup();
+            using (var dc = art.Open())
+            {
+                dc.DrawRoundedRectangle(Brush("#29211E"), null, new Rect(0, 0, 192, 64), 5, 5);
+                dc.DrawImage(Wordmark.Value, new Rect(9, 3, 174, 58));
+            }
+            art.Freeze();
+            image.Source = new DrawingImage(art);
+        }
         System.Windows.Automation.AutomationProperties.SetName(image, "ZH Atlas");
         return image;
     }
@@ -124,7 +134,9 @@ internal static class Ui
         configureApply?.Invoke(yes);
         var cancel = Btn(L("Annuler", "Cancel"), () => w.DialogResult = false); cancel.IsCancel = true;
         var actions = Row(cancel, yes); actions.HorizontalAlignment = HorizontalAlignment.Right; actions.Margin = new(0, 15, 0, 0);
-        w.Content = Box(Docked(Txt(title, 21, Ink, true).DockAt(Dock.Top), actions.DockAt(Dock.Bottom), Scroll(content)), Bar, 18);
+        var heading = Txt(title, 21, Accent);
+        heading.FontFamily = DisplayFace;
+        w.Content = Box(Docked(heading.DockAt(Dock.Top), actions.DockAt(Dock.Bottom), Scroll(content)), Bar, 18);
         return w.ShowDialog() == true;
     }
     public static string? Ask(Window owner, string title, string value, int max = 256)

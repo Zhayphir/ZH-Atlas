@@ -1,5 +1,7 @@
 # Guide de ZH Atlas
 
+**Paramètres → Apparence** propose Cabinet doré (sombre, par défaut) et Papier (clair). Sélectionne une vignette et clique sur **Valider**. Ce choix est enregistré sur le PC. Les couleurs de la carte et des exports restent indépendantes du thème.
+
 [Régler les ponts, le fondu des villes et les lisières](WORKSHOP.md#ajuster-les-proportions-et-les-transitions). Les cartes antérieures gardent leur rendu tant que tu laisses leurs réglages d’origine.
 
 **Tu peux vendre tes cartes**, y compris les commandes, les exports et les projets modifiables .zhatlas, grâce à [l’autorisation pour les cartes commerciales](../LICENSE.md#autorisation-complémentaire-pour-les-cartes-commerciales). ZH Atlas ne demande ni crédit sur les cartes ni redevance. Vérifie les droits des contenus importés, surtout les fichiers incorporés aux projets. Vendre le logiciel ou son code source exige une autorisation distincte.

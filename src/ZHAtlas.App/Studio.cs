@@ -70,7 +70,7 @@ sealed partial class Studio
     void Editor()
     {
         foreach (var e in new FrameworkElement[] { picture, detailImage, mini, viewFrame, overlay, status, count, coords, docTitle, zoomLabel }) Detach(e);
-        viewport = new Grid { ClipToBounds = true, Background = Brush("#101014"), Focusable = true };
+        viewport = new Grid { ClipToBounds = true, Background = Brush(Base), Focusable = true };
         picture.HorizontalAlignment = HorizontalAlignment.Left; picture.VerticalAlignment = VerticalAlignment.Top;
         picture.Stretch = Stretch.Fill; picture.IsHitTestVisible = false;
         // Canvas arranges the bitmap at its full logical size before the zoom matrix.

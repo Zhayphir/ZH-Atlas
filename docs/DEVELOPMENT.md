@@ -18,7 +18,7 @@ Use an existing output folder. The following commands run the actual WPF executa
 
 ```powershell
 New-Item -ItemType Directory -Force artifacts
-$app = (Resolve-Path 'dist/0.5.11-preview.2/portable/ZHAtlas.exe').Path
+$app = (Resolve-Path 'dist/0.5.12-preview.1/portable/ZHAtlas.exe').Path
 $run = Start-Process -FilePath $app -ArgumentList '--validate-workspace artifacts --16k' -WindowStyle Hidden -Wait -PassThru
 if ($run.ExitCode) { throw 'Validation failed' }
 $folder = Get-ChildItem artifacts -Directory -Filter 'check-*' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
@@ -73,3 +73,6 @@ If another portable build is open, use `./scripts/package.ps1 -SideBySide -TestI
 ## Project rules
 
 Keep the core independent from WPF. Replace items instead of mutating shared point arrays. Route changes through Session.Edit. Avoid serializing native handles. Register format changes with a migration test before bumping versions. Prove player safety through rendered output checks. Never copy private art or project data into distributable directories. Only Descordia and Auriane are included in distributions. Keep SVG support fail-closed. Run the Windows workflow before a release. CI configuration alone does not establish a successful remote run.\n
+## Interface colors
+
+Use semantic roles in InterfacePalette.cs and matching dynamic resources in App.xaml. Keep literal colors for the document, art and color picker. The workspace check switches palettes through Settings.

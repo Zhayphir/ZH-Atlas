@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>0.5.11-preview.2</Version>
+    <Version>0.5.12-preview.1</Version>
     <Company>ZH Entertainment</Company>
     <Authors>ZH Entertainment</Authors>
     <Product>ZH Atlas</Product>

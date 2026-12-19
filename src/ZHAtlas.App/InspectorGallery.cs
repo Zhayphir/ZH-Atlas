@@ -354,7 +354,7 @@ sealed partial class Studio
             select.HorizontalContentAlignment = HorizontalAlignment.Stretch;
             select.Padding = new(4);
             select.Background = Brush(Bar);
-            select.BorderBrush = Brush(Purple);
+            select.BorderBrush = Brush(ActionFill);
             AutomationProperties.SetName(select, L("Ressource active", "Active asset") + " · " + name);
             if (!paint && studio.Map.Assets.ContainsKey(Active))
             {
@@ -373,7 +373,8 @@ sealed partial class Studio
             plate.Add(Box(image, "#DACFB9", paint ? 0 : 3, 3));
             if (selected || Info(id)?.Favorite == true)
             {
-                var mark = Box(IconText(selected ? "E73E" : "E735", 11), selected ? Purple : Bar, 2, 3);
+                var mark = Box(IconText(selected ? "E73E" : "E735", 11), selected ? ActionFill : Bar, 2, 3);
+                if (selected) ((TextBlock)mark.Child).Foreground = Brushes.White;
                 mark.HorizontalAlignment = HorizontalAlignment.Right;
                 mark.VerticalAlignment = VerticalAlignment.Top;
                 plate.Add(mark);
@@ -390,7 +391,7 @@ sealed partial class Studio
             tile.Padding = new(2);
             tile.BorderThickness = new(2);
             tile.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-            tile.Background = Brush(selected ? "#443456" : Bar);
+            tile.Background = Brush(selected ? SelectedFill : Bar);
             tile.BorderBrush = Brush(selected ? Accent : Edge);
             AutomationProperties.SetName(tile, selected ? name + " · " + L("Sélection", "Selected") : name);
             AutomationProperties.SetHelpText(tile, source?.Name ?? Imports);

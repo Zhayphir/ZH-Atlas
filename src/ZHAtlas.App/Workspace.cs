@@ -219,8 +219,8 @@ sealed partial class Studio
         NameControl(railToggle, ShowToolNames ? L("Masquer les noms", "Hide labels") : L("Afficher les noms des outils", "Show tool labels"));
         void ToggleState(Button b, bool enabled, string title)
         {
-            b.Background = Brush(enabled ? "#383045" : Bar);
-            b.BorderBrush = Brush(enabled ? "#57456E" : Edge);
+            b.Background = Brush(enabled ? SelectedFill : Bar);
+            b.BorderBrush = Brush(enabled ? Trim : Edge);
             NameControl(b, title);
         }
         ToggleState(leftToggle, left, L("Propriétés de l’outil", "Tool properties") + "   Ctrl+Shift+I");

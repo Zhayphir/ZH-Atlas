@@ -54,7 +54,7 @@ sealed partial class Studio
         var bar = new Border
         {
             Background = Brush(Bar), Padding = new(32, 6, 32, 6), Child = header,
-            BorderBrush = Brush(Edge), BorderThickness = new(0, 0, 0, 1)
+            BorderBrush = Brush(Trim), BorderThickness = new(0, 0, 0, 1)
         };
         var actions = HomeRow(
             HomeAction("E8E5", L("Ouvrir un projet", "Open project"), ChooseFile,
@@ -62,7 +62,8 @@ sealed partial class Studio
             HomeAction("E710", L("Nouveau projet", "New project"), New,
                 L("Créer une carte", "Create a map") + "  ·  Ctrl+N", primary: true));
         var title = HomeText(L("Mes cartes", "My maps"), 32, Ink, true);
-        title.FontFamily = new("Segoe UI Variable Display, Segoe UI");
+        title.FontFamily = DisplayFace;
+        title.FontWeight = FontWeights.Normal;
         var local = HomeText(L("Espace de travail local", "Local workspace"), 13, Muted);
         local.Margin = new(1, 2, 0, 0);
         var main = Col(Docked(actions.DockAt(Dock.Right), Col(title, local)));
@@ -71,6 +72,7 @@ sealed partial class Studio
         if (!validation) AddHomeRecovery(main);
 
         var featured = HomeText(L("Cartes d’exemple", "Sample maps"), 17, Ink, true);
+        featured.FontFamily = DisplayFace;
         featured.Margin = new(0, 23, 0, 12);
         var examples = new UniformGrid { Columns = 2, Rows = 1, Margin = new(-8, 0, -8, 0) };
         var world = HomeExample("Descordia", L("Carte du monde", "World map"), () => Start(Generator.Descordia()), false);
@@ -100,28 +102,29 @@ sealed partial class Studio
         if (cached != null) photo.ImageSource = cached;
         var name = HomeText(title, 35, "#FFF5E4");
         name.FontFamily = new("Georgia");
-        var description = HomeText(subtitle, 13, "#ECE4F4");
+        var description = HomeText(subtitle, 13, "#F6EDDF");
         description.Margin = new(1, 5, 0, 0);
         var arrow = IconText("E72A", 18);
+        arrow.Foreground = Brush("#FFF1D6");
         arrow.HorizontalAlignment = HorizontalAlignment.Center;
         var explore = new Border
         {
-            Width = 38, Height = 38, CornerRadius = new(19), Child = arrow, Background = Brush("#99332A41"),
-            BorderBrush = Brush("#99E7D5FF"), BorderThickness = new(1), VerticalAlignment = VerticalAlignment.Bottom
+            Width = 38, Height = 38, CornerRadius = new(19), Child = arrow, Background = Brush("#B4332519"),
+            BorderBrush = Brush("#B8F2D79A"), BorderThickness = new(1), VerticalAlignment = VerticalAlignment.Bottom
         };
         var caption = Docked(explore.DockAt(Dock.Right), Col(name, description));
         caption.VerticalAlignment = VerticalAlignment.Bottom;
         var shade = new LinearGradientBrush { StartPoint = new(0, 0), EndPoint = new(0, 1) };
         shade.GradientStops.Add(new(Color.FromArgb(5, 13, 11, 23), 0));
         shade.GradientStops.Add(new(Color.FromArgb(20, 13, 11, 23), .42));
-        shade.GradientStops.Add(new(Color.FromArgb(205, 15, 13, 24), .85));
-        shade.GradientStops.Add(new(Color.FromArgb(246, 15, 13, 24), 1));
+        shade.GradientStops.Add(new(Color.FromArgb(205, 28, 20, 14), .85));
+        shade.GradientStops.Add(new(Color.FromArgb(246, 28, 20, 14), 1));
         var veil = new Border { Background = shade, CornerRadius = new(5), Padding = new(23, 0, 23, 20), Height = 230, Child = caption };
         string tip = L("Ouvrir une copie modifiable de ", "Open an editable copy of ") + title;
         var button = Btn(veil, open, tip: tip);
         AutomationProperties.SetName(button, tip);
         button.Background = photo;
-        button.BorderBrush = Brush("#51475F");
+        button.BorderBrush = Brush(Edge);
         button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         button.Margin = new(8, 0, 8, 0);
         button.Padding = new(0);
@@ -159,16 +162,17 @@ sealed partial class Studio
         foreach (var file in backups)
             list.Add(HomeAction("E81C", File.GetLastWriteTime(file).ToString("g"), () => LoadProject(file, true),
                 L("Ouvrir la sauvegarde automatique en copie", "Open the automatic backup as a copy")));
-        var heading = HomeText(L("Projets à récupérer", "Recover projects"), 15, "#F9DEAB", true);
+        var heading = HomeText(L("Projets à récupérer", "Recover projects"), 15, Accent, true);
         heading.Margin = new(0, 0, 12, 0);
-        var banner = Box(Docked(heading.DockAt(Dock.Left), list), "#322B2A", 14, 7);
+        var banner = Box(Docked(heading.DockAt(Dock.Left), list), SelectedFill, 14, 7);
         banner.Margin = new(0, 17, 0, 0);
         main.Add(banner);
     }
 
     FrameworkElement RecentMaps()
     {
-        var title = HomeText(L("Projets récents", "Recent projects"), 19, Ink, true);
+        var title = HomeText(L("Projets récents", "Recent projects"), 18, Ink, true);
+        title.FontFamily = DisplayFace;
         var find = Field(); find.Name = "HomeSearch";
         string prompt = L("Rechercher une carte", "Search maps");
         find.ToolTip = prompt;
@@ -224,9 +228,9 @@ sealed partial class Studio
             cards.Children.Clear();
             hint.Visibility = find.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
             star.Text = favorites ? "\uE735" : "\uE734";
-            star.Foreground = Brush(favorites ? "#FFE09E" : Muted);
-            fav.Background = Brush(favorites ? "#453456" : PanelBg);
-            fav.BorderBrush = Brush(favorites ? "#9370B6" : Edge);
+            star.Foreground = Brush(favorites ? Accent : Muted);
+            fav.Background = Brush(favorites ? SelectedFill : PanelBg);
+            fav.BorderBrush = Brush(favorites ? Trim : Edge);
             AutomationProperties.SetItemStatus(fav, favorites ? L("Activé", "On") : L("Désactivé", "Off"));
             string query = find.Text.Trim();
             bool filtered = favorites || folder.SelectedIndex > 0 || find.Text.Length != 0;
@@ -291,7 +295,7 @@ sealed partial class Studio
         Button ToolButton(string glyph, string tip, Action run)
         {
             var icon = IconText(glyph, 16);
-            icon.Foreground = Brush(glyph == "E735" ? "#FFE09E" : Accent);
+            icon.Foreground = Brush(Accent);
             var button = Btn(icon, run, tip: tip);
             button.Width = button.Height = 32;
             button.Padding = new(3);

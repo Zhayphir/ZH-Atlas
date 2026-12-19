@@ -14,7 +14,7 @@ sealed partial class Studio
         value.Name = "ToolValue";
         value.Padding = new(3, 1, 3, 1); value.Width = 54;
         value.TextAlignment = TextAlignment.Center;
-        value.FontSize = 12; value.Foreground = Brush("#DAC5FF");
+        value.FontSize = 12; value.Foreground = Brush(Accent);
         NameControl(value, $"{label}   ·   {slider.Minimum:0.##} – {slider.Maximum:0.##}");
         AutomationProperties.SetName(slider, label);
         slider.Margin = new(4, 2, 4, 7);

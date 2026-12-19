@@ -656,7 +656,34 @@ sealed partial class Studio
         var query = Control<TextBox>("HomeSearch");
         int Recent() { UpdateLayout(); return Find<Button>((FrameworkElement)Content, "HomeProject").Count(); }
         Require(Recent() == 2, "Recent examples");
+        async Task ChoosePaper(bool paper, bool confirm, string? shot = null)
+        {
+            bool before = settings.Paper;
+            await Modal(SettingsDialog, w =>
+            {
+                var light = Control<RadioButton>("ThemePaper", w);
+                var dark = Control<RadioButton>("ThemeCabinet", w);
+                Require(light.IsChecked == before && dark.IsChecked == !before, "Initial appearance choice");
+                if (shot != null) snapshot((FrameworkElement)w.Content, shot);
+                (paper ? light : dark).IsChecked = true;
+                Require(light.IsChecked == paper && dark.IsChecked == !paper, "Exclusive theme choices");
+                if (confirm) Click(Find<Button>(w).Single(b => b.IsDefault));
+                return Task.CompletedTask;
+            });
+            await Dispatcher.InvokeAsync(UpdateLayout, DispatcherPriority.ApplicationIdle);
+            bool expected = confirm ? paper : before;
+            Require(PaperMode == expected && settings.Paper == expected, "Theme selection or cancel");
+            Require(JsonSerializer.Deserialize<Settings>(JsonSerializer.Serialize(settings))!.Paper == expected, "Theme round trip");
+            Require(Brush(Base).Color == Brush(expected ? "#D9D1C2" : "#171211").Color, "Surface tone");
+            Require(Brush("#7650A5").Color == Color.FromRgb(118, 80, 165), "Project colors are literal");
+        }
+        Require(!JsonSerializer.Deserialize<Settings>("{}")!.Paper && !PaperMode, "Default dark theme");
         await capture("01-home");
+        await ChoosePaper(true, false);
+        await ChoosePaper(true, true, "settings-dark");
+        await capture("home-paper");
+        await ChoosePaper(false, true, "settings-paper");
+        query = Control<TextBox>("HomeSearch");
         query.Text = "AURI";
         Require(Recent() == 1, "Home search");
         Click(Control<Button>("HomeFavorites"));
@@ -718,6 +745,24 @@ sealed partial class Studio
         await WaitForLayerThumbnails();
         await GalleryReady();
         await capture("05-stamps");
+        var originalMap = Map;
+        var beforeStyle = (vm.Dirty, vm.UndoCount, currentTool);
+        var themePixels = Pixels();
+        ZoomAt(1.35);
+        var camera = (zoom, offsetX, offsetY);
+        await ChoosePaper(true, true);
+        await FrameReady();
+        Require(camera == (zoom, offsetX, offsetY), "Changing theme preserves the camera");
+        Require(ReferenceEquals(originalMap, Map) && beforeStyle == (vm.Dirty, vm.UndoCount, currentTool)
+            && themePixels == Pixels(), "Changing theme preserves map, tool, pixels and history");
+        Fit();
+        await WaitForLayerThumbnails();
+        await GalleryReady();
+        await capture("stamps-paper");
+        await ChoosePaper(false, true);
+        await GalleryReady();
+        await FrameReady();
+        Require(themePixels == Pixels(), "Map intact on return to dark mode");
         var gallery = Control<TextBox>("GallerySearch");
         Click(Control<Button>("GalleryNext"));
         Require(stampPage == 1, "Next page");

@@ -98,7 +98,7 @@ sealed class NewProjectView : Window
         AutomationProperties.SetName(mapName, L("Nom de la carte", "Map name"));
         generation.IsVisibleChanged += (_, _) => presetTitle.Visibility = procedural ? Visibility.Collapsed : Visibility.Visible;
 
-        var stage = new Grid { Background = Brush("#121218"), ClipToBounds = true };
+        var stage = new Grid { Background = Brush(Base), ClipToBounds = true };
         previewState.HorizontalAlignment = HorizontalAlignment.Center;
         stage.Add(preview, previewState);
         var info = Docked(orientation.DockAt(Dock.Right), Txt(L("Aperçu", "Preview"), 13, Ink, true));
@@ -207,9 +207,9 @@ sealed class NewProjectView : Window
 
     static void Highlight(Button b, bool selected)
     {
-        b.Background = Brush(selected ? "#49375E" : "#25252E");
-        b.BorderBrush = Brush(selected ? "#BA98E6" : Edge);
-        b.Foreground = Brush(selected ? "#F5EDFF" : Ink);
+        b.Background = Brush(selected ? SelectedFill : ControlFill);
+        b.BorderBrush = Brush(selected ? Trim : Edge);
+        b.Foreground = Brush(Ink);
     }
 
     void Mode(bool world)
@@ -257,13 +257,13 @@ sealed class NewProjectView : Window
         bool goodHeight = int.TryParse(height.Text, out int h) && h is >= 64 and <= 16384;
         bool goodName = !string.IsNullOrWhiteSpace(mapName.Text);
         bool goodSeed = !procedural || int.TryParse(seed.Text, out _);
-        void State(TextBox box, bool ok) => box.BorderBrush = Brush(ok ? "#484653" : "#FC9484");
+        void State(TextBox box, bool ok) => box.BorderBrush = Brush(ok ? FieldLine : Caution);
         State(mapName, goodName); State(width, goodWidth); State(height, goodHeight); State(seed, goodSeed);
         string? message = !goodName ? L("Saisis un nom.", "Enter a name.") :
             !goodWidth || !goodHeight ? L("Chaque dimension doit être comprise entre 64 et 16 384 px.", "Each dimension must be between 64 and 16,384 px.") :
             !goodSeed ? L("La graine doit être un entier signé sur 32 bits.", "Enter a signed 32-bit integer for the seed.") : null;
         validation.Text = message ?? $"{w} × {h} px    ·    {(w * (double)h / 1_000_000):0.##} Mpx";
-        validation.Foreground = Brush(message == null ? Muted : "#FFAB9E");
+        validation.Foreground = Brush(message == null ? Muted : Caution);
         create.IsEnabled = message == null;
         return goodWidth && goodHeight && goodSeed;
     }
@@ -466,7 +466,7 @@ sealed class NewProjectView : Window
         protected override void OnRender(DrawingContext dc)
         {
             base.OnRender(dc);
-            var marks = new Pen(Brush("#35313F"), 1);
+            var marks = new Pen(Brush(TrackFill), 1);
             for (int i = 12; i < ActualWidth; i += 12)
                 dc.DrawLine(marks, new(i, 0), new(i, i % 60 == 0 ? 10 : 5));
             for (int i = 12; i < ActualHeight; i += 12)
@@ -483,8 +483,8 @@ sealed class NewProjectView : Window
                 for (int i = 50; i < h; i += 50)
                     dc.DrawLine(lines, new(box.Left, box.Top + i * scale), new(box.Right, box.Top + i * scale));
             }
-            dc.DrawRectangle(null, new Pen(Brush("#887398"), 1), box);
-            var edge = new Pen(Brush("#DCC3FD"), 2);
+            dc.DrawRectangle(null, new Pen(Brush(Trim), 1), box);
+            var edge = new Pen(Brush(Accent), 2);
             foreach (var p in new[] { box.TopLeft, box.TopRight, box.BottomLeft, box.BottomRight })
             {
                 dc.DrawLine(edge, p, p + new Vector(p.X == box.Left ? 8 : -8, 0));

@@ -104,7 +104,13 @@ sealed partial class Studio
                 var crop = new Grid { ClipToBounds = true, Height = 48 };
                 crop.Add(swatch);
                 var label = SingleLine(BiomeName(node), 11, node == active ? Ink : Muted, node == active);
-                var tile = Btn(Col(crop, label), () => Pick(node), node == active, BiomeName(node));
+                var tile = Btn(Col(crop, label), () => Pick(node), tip: BiomeName(node));
+                if (node == active)
+                {
+                    tile.Background = Brush(SelectedFill);
+                    tile.BorderBrush = Brush(Accent);
+                    label.Foreground = Brush(Accent);
+                }
                 tile.Padding = new(3); tile.HorizontalContentAlignment = HorizontalAlignment.Stretch;
                 gallery.Add(tile);
             }
@@ -116,7 +122,7 @@ sealed partial class Studio
             "A locked area uses this biome. Create a variant to keep the original."), 12, Accent));
         if (vm.Layer.Clip == ZHAtlas.Core.Clip.Water)
             panel.Add(Txt(L("Ce calque est limité à l’eau. Choisis un calque qui accepte la terre.",
-                "This layer is clipped to water. Choose a layer that accepts land."), 12, "#EAAF78"));
+                "This layer is clipped to water. Choose a layer that accepts land."), 12, Caution));
     }
 
     void SelectedBiomePanel(StackPanel panel, Item item)

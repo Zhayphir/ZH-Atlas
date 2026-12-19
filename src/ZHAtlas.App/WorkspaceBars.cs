@@ -47,7 +47,7 @@ sealed partial class Studio
         b = Btn(InlineBar(Txt(label, 13, Ink, true), arrow), () =>
         {
             var menu = new ContextMenu { Style = (Style)FindResource("WorkspacePopup"), PlacementTarget = b, Placement = PlacementMode.Bottom,
-                Background = Brush(PanelBg), BorderBrush = Brush("#50495F"), Foreground = Brush(Ink),
+                Background = Brush(PanelBg), BorderBrush = Brush(Edge), Foreground = Brush(Ink),
                 Padding = new(3), MinWidth = 262, VerticalOffset = 5 };
             foreach (var entry in actions())
             {
@@ -87,15 +87,15 @@ sealed partial class Studio
             MenuTrigger("MapMenu", L("Carte", "Map"), MapActions), saveButton, Divider(), undoButton, redoButton);
         docTitle.TextWrapping = TextWrapping.NoWrap; docTitle.TextTrimming = TextTrimming.CharacterEllipsis;
         docTitle.FontSize = 14; docTitle.Margin = new(2, 0, 8, 0);
-        unsaved = new Border { Width = 7, Height = 7, CornerRadius = new(4), Background = Brush("#F4C987"),
+        unsaved = new Border { Width = 7, Height = 7, CornerRadius = new(4), Background = Brush(Accent),
             Margin = new(8, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center,
             ToolTip = L("Modifications non enregistrées", "Unsaved changes") };
         var document = Docked(unsaved.DockAt(Dock.Left), docTitle);
         document.HorizontalAlignment = HorizontalAlignment.Center;
-        var shortcut = Box(Txt("Ctrl K", 11, Accent, true), "#36303F", 0, 4);
+        var shortcut = Box(Txt("Ctrl K", 11, Accent, true), ControlFill, 0, 4);
         shortcut.Margin = new(18, 0, 0, 0);
         var find = Btn(InlineBar(IconText("E721", 15),
-            Adaptive(Txt(L("Rechercher", "Search"), 12, "#CBC7D3"), 1100), Adaptive(shortcut, 1100)), QuickFind,
+            Adaptive(Txt(L("Rechercher", "Search"), 12, Muted), 1100), Adaptive(shortcut, 1100)), QuickFind,
             tip: L("Trouver un outil ou une commande", "Find a tool or command") + "   Ctrl+K");
         find.Name = "OpenQuickFind"; find.Height = 33; find.Padding = new(9, 0, 6, 0);
         find.Background = Brush(PanelBg);
@@ -106,14 +106,16 @@ sealed partial class Studio
         foreach (var b in new[] { plugins, world }) { b.Padding = new(5, 2, 5, 2); b.Background = Brush(Bar); b.BorderThickness = new(0); }
         NameControl(plugins, L("Plugins et ressources", "Plugins and assets"));
         NameControl(world, L("Univers", "World"));
-        var export = Btn(InlineBar(IconText("E72D", 15), Txt(L("Exporter", "Export"), 13, "#FFFFFF", true)), ExportDialog, true,
+        var exportIcon = IconText("E72D", 15);
+        exportIcon.Foreground = Brushes.White;
+        var export = Btn(InlineBar(exportIcon, Txt(L("Exporter", "Export"), 13, "#FFFFFF", true)), ExportDialog, true,
             L("Exporter une image", "Export an image") + "   Ctrl+P");
         export.Height = 34; export.Padding = new(11, 0, 6, 0);
         var actions = InlineBar(find, Adaptive(plugins, 1280), Adaptive(world, 1280), Divider(), focusToggle,
             Adaptive(IconBtn("E713", L("Paramètres", "Settings"), SettingsDialog), 1030),
             Adaptive(IconBtn("E897", L("Aide", "Help") + "   F1", Help), 1370), export);
         var header = Box(Docked(start.DockAt(Dock.Left), actions.DockAt(Dock.Right), document), Bar, 7);
-        header.BorderBrush = Brush(Edge); header.BorderThickness = new(0, 0, 0, 1);
+        header.BorderBrush = Brush(Trim); header.BorderThickness = new(0, 0, 0, 1);
         return header;
     }
 

@@ -263,9 +263,9 @@ sealed partial class Studio
                 var toggle = Btn(on ? L("●  Actif", "●  On") : L("○  Inactif", "○  Off"), () => Toggle([pack], !on), false,
                     (on ? L("Désactiver ", "Disable ") : L("Activer ", "Enable ")) + pack.Name);
                 toggle.Tag = pack.Id; toggle.Name = "TogglePack";
-                toggle.Foreground = Brush(on ? "#A7E4CC" : Muted);
-                toggle.Background = Brush(on ? "#203833" : Bar);
-                toggle.BorderBrush = Brush(on ? "#32534C" : Edge);
+                toggle.Foreground = Brush(on ? EnabledInk : Muted);
+                toggle.Background = Brush(on ? EnabledFill : Bar);
+                toggle.BorderBrush = Brush(on ? EnabledEdge : Edge);
                 toggle.Width = 83; toggle.VerticalAlignment = VerticalAlignment.Center;
                 var thumb = Box(PackIcon(pack.Stamps.FirstOrDefault() ?? pack.Textures[0], 46, pack, list), "#DAC9AD", 3, 5);
                 thumb.Margin = new(0, 0, 7, 0); thumb.Opacity = on ? 1 : .55;
@@ -304,8 +304,8 @@ sealed partial class Studio
             highlighted = current;
             if (current != null)
             {
-                current.BorderBrush = Brush("#9D79CC");
-                current.Background = Brush("#352941");
+                current.BorderBrush = Brush(Trim);
+                current.Background = Brush(SelectedFill);
             }
         }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.12-preview.1
+
+- Added Gilded cabinet and Paper interface themes with local settings and swatch previews.
+- Preserved zoom and pan when applying preferences. Added theme switching to the WPF workspace checks.
+
 ## 0.5.11-preview.2 · 2026-12-18
 
 - Added a French and English quick start next to ZHAtlas.exe.

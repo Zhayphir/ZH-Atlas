@@ -109,10 +109,10 @@ sealed partial class Studio
             foreach (var entry in index.Where(a => words.All(w => Match($"{a.Label} {a.Hint} {a.Keys}", w))).OrderByDescending(Score))
             {
                 FrameworkElement icon = entry.Tool is { } tool ? ToolMark(tool) : IconText(entry.Glyph);
-                var badge = Box(icon, "#322D40", 8, 6);
+                var badge = Box(icon, ControlFill, 8, 6);
                 badge.VerticalAlignment = VerticalAlignment.Center; badge.Margin = new(0, 0, 6, 0);
                 var name = SingleLine(entry.Label, 14, Ink, true);
-                var note = SingleLine(entry.Hint, 12, "#C3BECD");
+                var note = SingleLine(entry.Hint, 12, Muted);
                 name.Margin = note.Margin = new(4, 0, 4, 0);
                 var row = new ListBoxItem { Tag = entry, Padding = new(9, 6, 9, 6), HorizontalContentAlignment = HorizontalAlignment.Stretch,
                     Content = Docked(badge.DockAt(Dock.Left), Txt(entry.Keys, 12, Accent, true).DockAt(Dock.Right), Col(name, note)),

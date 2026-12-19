@@ -33,9 +33,9 @@ sealed partial class Studio
         var tile = new DrawingGroup();
         using (var c = tile.Open())
         {
-            c.DrawRectangle(Brush("#31313A"), null, new Rect(0, 0, 24, 24));
-            c.DrawRectangle(Brush("#44444D"), null, new Rect(0, 0, 12, 12));
-            c.DrawRectangle(Brush("#44444D"), null, new Rect(12, 12, 12, 12));
+            c.DrawRectangle(Brush(CheckerA), null, new Rect(0, 0, 24, 24));
+            c.DrawRectangle(Brush(CheckerB), null, new Rect(0, 0, 12, 12));
+            c.DrawRectangle(Brush(CheckerB), null, new Rect(12, 12, 12, 12));
         }
         var background = new DrawingBrush(tile)
         {

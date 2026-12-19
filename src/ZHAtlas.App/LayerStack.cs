@@ -40,7 +40,7 @@ sealed partial class Studio
             };
             var badge = new Border
             {
-                Background = Brush("#60447D"), CornerRadius = new(3, 0, 0, 0), Child = brush, Padding = new(2),
+                Background = Brush(ActionFill), CornerRadius = new(3, 0, 0, 0), Child = brush, Padding = new(2),
                 HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom
             };
             return new Grid { IsHitTestVisible = false }.Add(image, badge);
@@ -125,8 +125,8 @@ sealed partial class Studio
             var tile = new Border
             {
                 Height = 56, Padding = new Thickness(1), CornerRadius = new CornerRadius(5),
-                Background = Brush(row.Active ? "#3E3154" : PanelBg),
-                BorderBrush = Brush(row.Active ? "#9878BB" : Bar), BorderThickness = new Thickness(1)
+                Background = Brush(row.Active ? SelectedFill : PanelBg),
+                BorderBrush = Brush(row.Active ? Trim : Bar), BorderThickness = new Thickness(1)
             };
             var eye = LayerButton(row.Visible ? "E7B3" : "ED1A",
                 L(row.Visible ? "Masquer " : "Afficher ", row.Visible ? "Hide " : "Show ") + row.Name,
@@ -140,7 +140,7 @@ sealed partial class Studio
             RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
             var frame = new Border
             {
-                Background = Checkers, BorderBrush = Brush(row.Active ? Accent : "#534F5A"),
+                Background = Checkers, BorderBrush = Brush(row.Active ? Accent : Edge),
                 BorderThickness = new Thickness(1), Width = 49, Height = 37, CornerRadius = new CornerRadius(2),
                 Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center,
                 Child = ThumbnailFace(image, row.Painted)
@@ -254,15 +254,15 @@ sealed partial class Studio
             dropTarget = null;
         }
 
-        static readonly DrawingBrush Checkers = CheckerPattern();
+        readonly DrawingBrush Checkers = CheckerPattern();
         static DrawingBrush CheckerPattern()
         {
             var tile = new DrawingGroup();
             using (var drawing = tile.Open())
             {
-                drawing.DrawRectangle(Brush("#35343E"), null, new Rect(0, 0, 10, 10));
-                drawing.DrawRectangle(Brush("#4D4B56"), null, new Rect(0, 0, 5, 5));
-                drawing.DrawRectangle(Brush("#4D4B56"), null, new Rect(5, 5, 5, 5));
+                drawing.DrawRectangle(Brush(CheckerA), null, new Rect(0, 0, 10, 10));
+                drawing.DrawRectangle(Brush(CheckerB), null, new Rect(0, 0, 5, 5));
+                drawing.DrawRectangle(Brush(CheckerB), null, new Rect(5, 5, 5, 5));
             }
             var pattern = new DrawingBrush(tile)
             {

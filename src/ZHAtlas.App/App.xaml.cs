@@ -9,6 +9,7 @@ public partial class App : Application
         base.OnStartup(e);
         try
         {
+            ApplyPalette(false);
             var w = new Studio(e.Args);
             MainWindow = w; w.Show();
         }
@@ -22,6 +23,7 @@ sealed class Settings
     public int LayerPanelWidth { get; set; } = 286;
     public bool? ToolLabels { get; set; }
     public bool Navigator { get; set; } = true;
+    public bool Paper { get; set; }
     public bool English { get; set; }
     public List<string> Recent { get; set; } = [];
     public HashSet<string> Favorites { get; set; } = [];
@@ -60,7 +62,7 @@ sealed partial class Studio : Window
         En = settings.English;
         if (settings.Software) System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
         Title = "ZH Atlas   ·   ZH Entertainment";
-        Background = Brush(Base); Foreground = Brush(Ink);
+        ApplyWindowPalette();
         FontFamily = new("Segoe UI Variable Text, Segoe UI"); FontSize = 13;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Width = Math.Min(1520, SystemParameters.WorkArea.Width); Height = Math.Min(940, SystemParameters.WorkArea.Height);

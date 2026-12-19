@@ -35,7 +35,14 @@ sealed partial class Studio
     void ToolPanel()
     {
         var active = currentTool == Tool.Region ? Tool.Border : currentTool;
-        foreach (var (tool, b) in buttons) b.Background = Brush(active == tool ? Purple : Bar);
+        foreach (var (tool, b) in buttons)
+        {
+            bool chosen = active == tool;
+            b.Background = Brush(chosen ? SelectedFill : Bar);
+            b.BorderBrush = chosen ? Brush(Accent) : Brushes.Transparent;
+            b.BorderThickness = new(3, 0, 0, 0);
+            b.Padding = new(6, 0, 0, 0);
+        }
         var p = inspector; p.Children.Clear(); updateStyleSample = null; adaptControl = null; paintDestination = edgePanel = null; sizeControl = angleControl = null;
         if (currentTool is Tool.Stamp or Tool.Paint) NormalizePalette();
         if (player && currentTool != Tool.Lore && currentTool != Tool.Measure && currentTool != Tool.Hand)

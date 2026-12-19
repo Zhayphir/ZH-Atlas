@@ -1,5 +1,7 @@
 # Editing a map
 
+**Settings → Appearance** offers Gilded cabinet (dark, default) and Paper (light). Pick a preview and click **Apply**. The choice is saved on this PC. Map and export colors are independent of the interface.
+
 [Adjust bridge approaches, building bases and biome edges](WORKSHOP.md#scale-bridges-and-ground-blending). Older objects retain their previous appearance until edited.
 
 **You may sell your maps**, including commissions, exports and editable .zhatlas projects, under the [commercial map permission](../LICENSE.md#additional-permission-for-commercial-maps). ZH Atlas requires no map credit or royalties. Check rights for imported content, especially files embedded in projects. Selling the editor or its source code requires separate permission.
