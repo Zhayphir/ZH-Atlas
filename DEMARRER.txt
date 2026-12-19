@@ -1,0 +1,40 @@
+﻿ZH ATLAS    /    ZH ENTERTAINMENT
+Cartographie fantasy hors ligne    ·    Windows 11 x64
+
+DÉMARRAGE
+
+1. Si tu as reçu un ZIP, fais un clic droit dessus et choisis « Extraire tout ».
+   Ouvre le dossier extrait, puis lance ZHAtlas.exe. Garde tous les fichiers
+   ensemble. Le programme contient déjà son environnement .NET.
+
+2. Si tu as utilisé l’installateur, ouvre ZH Atlas dans le menu Démarrer.
+
+3. Depuis l’accueil, ouvre une copie de Descordia ou d’Auriane pour essayer
+   les outils. Pour créer ta propre carte, clique sur « Nouveau projet ».
+
+4. Enregistre ta carte avec Ctrl+S dans un dossier personnel, par exemple
+   Documents. Le fichier .zhatlas reste modifiable. Utilise Ctrl+P pour
+   exporter une image à partager.
+
+POUR ESSAYER
+
+M dessine les terres. X creuse l’océan. O place des tampons.
+R trace une route ou une voie ferrée. I dessine une rivière.
+V sélectionne un objet du calque actif. Pour recolorer une voie, choisis
+« Couleur et tracé… ». Décoche « Aperçu en direct » pour comparer.
+Ctrl+Z annule la dernière modification. Ctrl+K recherche une commande.
+
+Guide français dans docs\GUIDE.fr.md. Cette préversion est non signée.
+Conserve une copie de tes cartes avant d’essayer une nouvelle version.
+
+ENGLISH    /    QUICK START
+
+Extract the entire ZIP, keep the folder together and open ZHAtlas.exe.
+If you installed the app, open ZH Atlas from the Start menu.
+Choose Paramètres, English, then Valider. No separate .NET install is needed.
+
+Open a copy of Descordia or Auriane, or start a new project. Use Ctrl+S
+to save an editable .zhatlas file in your Documents folder. Use Ctrl+P
+to export an image. Ctrl+K finds commands. See docs\GUIDE.md for more.
+
+This is an unsigned preview. Back up your maps before upgrading.

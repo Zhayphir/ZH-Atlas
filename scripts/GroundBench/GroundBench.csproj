@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/ZHAtlas.Editor/ZHAtlas.Editor.csproj" />
+    <ProjectReference Include="../../src/ZHAtlas.Rendering/ZHAtlas.Rendering.csproj" />
+    <ProjectReference Include="../../src/ZHAtlas.Storage/ZHAtlas.Storage.csproj" />
+  </ItemGroup>
+</Project>

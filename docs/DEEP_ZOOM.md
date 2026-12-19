@@ -1,0 +1,20 @@
+# Zoom détaillé
+
+La molette conserve le point visé. **Ctrl + 0** ajuste la carte à la fenêtre et **Ctrl + 1** revient à 100 %. Pour lire les petits noms, agrandis la zone et marque une courte pause. **Paramètres → Affiner les détails au zoom** permet de revenir à la seule vue d’ensemble. Aucun réglage de zoom ne modifie les exports.
+
+## Rendu
+
+La vue d’ensemble couvre la carte entière et reste disponible pendant le mouvement. La miniature utilise cette même surface. Après stabilisation, la fenêtre affiche en supplément un rendu à la résolution de la zone visible. Les glyphes et tracés sont rejoués. Les tampons retrouvent leur dessin source dans la limite de sa résolution. Le fond et le masque du littoral gardent leur plafond de 8,4 Mpx.
+
+- [DeepZoom](../src/ZHAtlas.App/DeepZoom.cs) calcule la zone visible en tenant compte de la densité de l’écran et du décalage de la grille de pixels. La phase est discrétisée au 1/64 de pixel. Pour les très grands écrans, la densité est réduite avant de dépasser la capacité. Les demandes manquantes sont regroupées après 24 ms de pause. Un retour vers une vue en cache peut repartir immédiatement.
+- [DetailTiles](../src/ZHAtlas.Rendering/DetailTiles.cs) conserve au plus 64 tuiles de 384 × 384 pixels BGRA, soit 36 Mio de pixels bruts. Le tampon de travail, le bitmap WPF, les autres caches et le document s’y ajoutent. Les tuiles voisines manquantes sont rendues ensemble, avec une marge de 48 pixels. La présentation utilise un seul bitmap pour éviter des raccords interpolés séparément.
+- Le cache partage plusieurs zooms et phases. Il évince en priorité les entrées anciennes hors du cadre demandé. Le rectangle modifié de la vue d’ensemble invalide les tuiles qui le croisent à toutes les échelles. Les masques et changements d’options peuvent invalider tout le cadre. [Preview](../src/ZHAtlas.Rendering/Preview.cs) fournit les limites conservatrices des objets. Les références d’objets, sommets et octets d’image doivent rester immuables.
+- [RenderQueue](../src/ZHAtlas.App/RenderQueue.cs) sérialise la vue d’ensemble et les détails sur le même moteur Skia. Une révision de document ou un nouveau mouvement écarte toute présentation périmée. Le changement de projet ou de vue joueur annule les attentes et détache les bitmaps immédiatement. Le premier rendu de la nouvelle vue vide les anciennes tuiles. La pipette de couleur lit le bitmap détaillé lorsque celui-ci couvre le point.
+
+## Vérification
+
+Les [tests](../tests/ZHAtlas.Tests/DetailTileTests.cs) contrôlent le rendu indépendant de quatre blocs autour d’un raccord, le texte, le motif tourné, les invalidations locales et globales, le changement de public, le plafond du cache et l’annulation. Les comparaisons de pixels tolèrent de petites différences d’anticrénelage. Le parcours WPF vérifie un détail secret, son retrait immédiat et une succession de zooms, de déplacements, de modifications et d’annulations.
+
+Le [banc de zoom](../src/ZHAtlas.App/ZoomValidation.cs) enregistre deux cartes à six cadrages chacune. Exécuter les deux commandes du [guide développeur](DEVELOPMENT.md) dans des processus séparés. Le [script de comparaison](../scripts/compare-zoom.ps1) vérifie les coordonnées, les projets et les références Skia par empreinte avant d’évaluer l’erreur moyenne absolue des canaux RVB. Un pixel de contour a un écart d’au moins 24 niveaux sur un canal avec son voisin de gauche ou du haut dans la référence.
+
+Les temps mesurent le traitement de navigation, l’attente du détail puis un événement de composition WPF. La première visite d’une zone peut coûter nettement plus que les suivantes, particulièrement avec des brosses à grand flou. Les tableaux de huit passages après chauffe ne mesurent ni le périphérique de saisie ni le rafraîchissement physique. Voir [État du projet](STATUS.md) pour les mesures locales.\n

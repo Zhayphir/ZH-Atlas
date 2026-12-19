@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.sln text eol=crlf
+*.nsi text eol=crlf
+*.png binary
+*.ico binary
+*.zhpack binary
+*.zhatlas binary
+# Preserve original upstream notices byte for byte.
+assets/*-license.txt -text -whitespace
+optional-packs/LICENSE-Kenney.txt -text -whitespace

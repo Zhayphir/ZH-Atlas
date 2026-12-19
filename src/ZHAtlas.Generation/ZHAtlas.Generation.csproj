@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ZHAtlas.Core/ZHAtlas.Core.csproj" />
+
+
+  </ItemGroup>
+</Project>

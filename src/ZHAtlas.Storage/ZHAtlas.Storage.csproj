@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ZHAtlas.Core/ZHAtlas.Core.csproj" />
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+
+  </ItemGroup>
+</Project>
