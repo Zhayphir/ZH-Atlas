@@ -2,6 +2,8 @@
 
 [Adjust bridge approaches, building bases and biome edges](WORKSHOP.md#scale-bridges-and-ground-blending). Older objects retain their previous appearance until edited.
 
+**You may sell your maps**, including commissions, exports and editable .zhatlas projects, under the [commercial map permission](../LICENSE.md#additional-permission-for-commercial-maps). ZH Atlas requires no map credit or royalties. Check rights for imported content, especially files embedded in projects. Selling the editor or its source code requires separate permission.
+
 The app starts in French. Open **Paramètres**, choose **English**, then **Valider**. Extract the full portable folder before starting. No development tools are required.
 
 [Workspace guide](WORKSHOP.md#english) · **Ctrl+K** opens command search. **Tool** and **Layers** toggle each panel. Use the layer name under the tool title to change the active layer.

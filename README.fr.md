@@ -2,6 +2,8 @@
 
 **ZH Entertainment · édition de cartes fantasy hors ligne pour Windows 11 x64**
 
+**Vous pouvez vendre vos cartes**, y compris les commandes, les exports et les projets modifiables .zhatlas, grâce à [l’autorisation pour les cartes commerciales](LICENSE.md#autorisation-complémentaire-pour-les-cartes-commerciales). ZH Atlas ne demande ni crédit sur les cartes ni redevance. Vérifiez les droits des contenus importés, surtout les fichiers incorporés aux projets. Vendre le logiciel ou son code source exige une autorisation distincte.
+
 Version de travail 0.5.11-preview.2. Le parcours de création locale est utilisable. Le catalogue et les outils avancés sont en développement. Aucun compte, paiement, serveur, suivi d’usage ou filigrane.
 
 ![L’éditeur ZH Atlas et la carte Descordia](docs/editor.png)
@@ -46,4 +48,4 @@ Sous PowerShell x64 avec le SDK .NET 10 et un accès initial à NuGet, lance `./
 
 ZH Atlas est indépendant d’Inkarnate. Le nom de la carte de démonstration reprend la graphie Descordia du cahier des charges. Sa géographie, ses toponymes et ses événements sont des exemples modifiables, sans valeur canonique pour le RP.
 
-Créé par **Zhayphir — ZH Entertainment**. Le code original est sous [PolyForm Noncommercial 1.0.0](LICENSE.md). Toute redistribution doit transmettre la mention obligatoire et la licence ou son URL. Les composants tiers et les illustrations conservent leurs conditions propres.
+Créé par **Zhayphir — ZH Entertainment**. Le code original est sous [PolyForm Noncommercial 1.0.0](LICENSE.md). Toute redistribution du logiciel doit transmettre la mention obligatoire et la licence ou son URL. Les composants tiers et les illustrations conservent leurs conditions propres.
