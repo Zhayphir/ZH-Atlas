@@ -96,3 +96,5 @@ Sur l’accueil, **Auriane · 4 royaumes** ouvre une copie politique prête à m
 Les préférences et les récupérations de sessions interrompues résident dans `%LOCALAPPDATA%\ZH Entertainment\ZH Atlas`. La récupération par défaut intervient au bout de trois minutes de session si le projet a changé. Après une interruption, sélectionne la date proposée sur l’accueil puis enregistre la copie récupérée. Une fermeture normale avec abandon volontaire retire la récupération de cette session.
 
 Ctrl + P propose la carte complète, le calque actif, la sélection ou la zone visible. Les préréglages donnent une largeur en pixels et conservent le ratio. Utilise PNG ou TIFF pour les grands formats. Le fichier ZIP de tuiles contient les positions des fragments dans leurs noms et un index JSON. L’export des calques les montre individuellement sur le terrain commun. Les détails de formats figurent dans [EXPORT.md](EXPORT.md). La précision du fond de terrain reste limitée à environ 8,4 Mpx. Prévois assez d’espace libre pour le fichier temporaire.\n
+
+[Mises à jour automatiques de l’édition installée](UPDATES.md) · Le ZIP portable reste manuel.

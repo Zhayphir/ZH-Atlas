@@ -38,3 +38,5 @@ to save an editable .zhatlas file in your Documents folder. Use Ctrl+P
 to export an image. Ctrl+K finds commands. See docs\GUIDE.md for more.
 
 This is an unsigned preview. Back up your maps before upgrading.
+
+MISES À JOUR · L’édition installée consulte GitHub au démarrage puis installe les mises à jour automatiquement à la fermeture. Le ZIP portable reste manuel.

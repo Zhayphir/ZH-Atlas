@@ -9,9 +9,20 @@ public partial class App : Application
         base.OnStartup(e);
         try
         {
+            if (File.Exists(Path.Combine(Root, "update.lock")))
+            {
+                MessageBox.Show("Mise à jour en cours. Relancez ZH Atlas dans un instant.\nUpdate in progress. Please reopen ZH Atlas shortly.", "ZH Atlas");
+                Shutdown(0);
+                return;
+            }
             ApplyPalette(false);
             var w = new Studio(e.Args);
             MainWindow = w; w.Show();
+            if (!e.Args.Any(a => a.StartsWith("--", StringComparison.Ordinal)))
+            {
+                var updates = Updates.Start();
+                if (updates != null) Exit += (_, exit) => { if (exit.ApplicationExitCode == 0) updates.Finish(); };
+            }
         }
         catch (Exception ex) { Error(ex); Shutdown(1); }
     }

@@ -72,6 +72,11 @@ if ($TestInstaller) {
     $fixture = Join-Path $install 'user-project.zhatlas'
     Copy-Item -LiteralPath (Join-Path $install 'samples\Descordia.zhatlas') -Destination $fixture
     $digest = (Get-FileHash -LiteralPath $fixture).Hash
+    $appPath = Join-Path $install 'ZHAtlas.exe'
+    $original = (Get-FileHash -LiteralPath $appPath).Hash
+    [IO.File]::AppendAllText($appPath, 'upgrade-test')
+    $upgrade = Start-Process -FilePath $testExe -ArgumentList '/S /UPDATE' -PassThru -Wait -WindowStyle Hidden
+    if ($upgrade.ExitCode -or (Get-FileHash -LiteralPath $appPath).Hash -ne $original -or (Test-Path "$install\update.lock") -or (Get-FileHash -LiteralPath $fixture).Hash -ne $digest) { throw "Silent upgrade failed: $($upgrade.ExitCode)" }
     $process = Start-Process -FilePath (Join-Path $install 'Uninstall.exe') -ArgumentList '/S' -PassThru -Wait -WindowStyle Hidden
     if ($process.ExitCode -or (Test-Path -LiteralPath (Join-Path $install 'ZHAtlas.exe')) -or (Get-FileHash -LiteralPath $fixture).Hash -ne $digest) { throw 'Uninstall / retained project check failed' }
     # Only the verified smoke executable produced in this invocation is disposable.

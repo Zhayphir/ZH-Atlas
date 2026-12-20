@@ -172,3 +172,6 @@ Référence examinée le 17 décembre 2026. Lire [l’étude](REFERENCE_ANALYSIS
 | Performance | Mesurer sur une machine réelle | ZH §22 | Documenter navigation, mémoire, 10k et 100k objets | Protocole de charge et chronométrage | P1 | Partiel, rendu asynchrone, index par pages, cache de texte et mesures WPF. 60 FPS à confirmer | [Mesures sur 10 000 et 100 000 objets](STATUS.md), [réemploi du fond et calcul des masques](RENDER_PERF.md), comparaisons des pixels MJ et joueur après suppression des traits |
 | Services en ligne | Comptes et rendu distant | [D · base](https://feedback.inkarnate.com/changelog/introducing-the-base-plan-and-more) | Garder toutes les opérations locales | Aucun serveur | Exclu | Hors périmètre | Sans objet |
 | Plans payants | Quotas et abonnements | [O · pricing](https://inkarnate.com/pricing) | Accès identique pour tous | Aucun palier | Exclu | Hors périmètre | Sans objet |\n
+## Distribution Windows 0.5.13
+
+[Mise à jour silencieuse](UPDATES.md) · ZH §25 · P1 · Implémentée pour l’installation par utilisateur. Tests de version et signature dans UpdateTests et réinstallation isolée dans package.ps1. Parcours GitHub public à vérifier entre deux versions signées.

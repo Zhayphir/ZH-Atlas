@@ -58,3 +58,5 @@ Start near the shore with F and finish by clicking in the sea to form a territor
 - Open **Auriane · 4 kingdoms** on the dashboard for a political demo. Optional thermal erosion alters generated relief before sea level is applied. N opens world tools. Create a generated map with kingdom records and switch to Politics. Assign a selected region to a dated territory or fog of war. See [world history](WORLD.md).
 
 **Player preview does not restrict access to the original file.** Flag secrets explicitly. Never give a player the editable project, its thumbnail, a private pack or recovery files. Share a reviewed, flattened player PNG. A layer archive can uncover content behind other visible layers.\n
+
+The installed edition checks GitHub Releases on startup, downloads signed updates automatically and installs them silently on normal exit. Close all windows before reopening. Portable ZIPs require manual updates. Older builds need one manual upgrade.

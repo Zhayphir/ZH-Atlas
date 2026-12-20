@@ -15,6 +15,7 @@ BrandingText "ZH Entertainment"
 ShowInstDetails show
 ShowUninstDetails show
 
+!include 'FileFunc.nsh'
 !include "MUI2.nsh"
 !include "WinVer.nsh"
 !include "x64.nsh"
@@ -55,6 +56,30 @@ Function .onInit
     !ifdef SMOKE_DIRECTORY
         StrCpy $INSTDIR "${SMOKE_DIRECTORY}"
     !endif
+    ${GetParameters} $0
+    ClearErrors
+    ${GetOptions} "$0" "/UPDATE" $1
+    IfErrors normalLaunch
+        IfFileExists "$INSTDIR\ZHAtlas.exe" 0 busy
+        ; Exclude new sessions and wait for every running editor to release the image.
+        System::Call 'kernel32::CreateFileW(w "$INSTDIR\update.lock", i 0x40000000, i 0, p 0, i 4, i 0x04000000, p 0) p.r2'
+        IntCmp $2 -1 busy
+        StrCpy $3 120
+        retryImage:
+        System::Call 'kernel32::CreateFileW(w "$INSTDIR\ZHAtlas.exe", i 0x40000000, i 0, p 0, i 3, i 0, p 0) p.r4'
+        IntCmp $4 -1 waitImage
+        System::Call 'kernel32::CloseHandle(p r4)'
+        Sleep 500
+        Goto normalLaunch
+        waitImage:
+        Sleep 250
+        IntOp $3 $3 - 1
+        IntCmp $3 0 busy busy retryImage
+        busy:
+        SetErrorLevel 32
+        Quit
+    normalLaunch:
+    ClearErrors
 FunctionEnd
 
 Section "$(AppName)" Main
@@ -106,6 +131,10 @@ SectionEnd
 Section "$(Association)" Associate
     !ifndef SMOKE_DIRECTORY
     ClearErrors
+    IfSilent skipAssociation normalAssociation
+    skipAssociation:
+    Return
+    normalAssociation:
     WriteRegStr HKCU "${CLASS}" "" "ZH Atlas"
     WriteRegStr HKCU "${CLASS}\DefaultIcon" "" '"$INSTDIR\ZHAtlas.exe",0'
     WriteRegStr HKCU "${CLASS}\shell\open\command" "" '"$INSTDIR\ZHAtlas.exe" "%1"'
